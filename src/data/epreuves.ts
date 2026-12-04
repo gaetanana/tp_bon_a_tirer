@@ -1,4 +1,6 @@
 // null indique que l’atelier ne connaît pas encore le tirage commandé.
+export type FiltersStatusType = 'review' | 'approved' | 'all'
+
 export type Proof = {
   id: number
   title: string
