@@ -21,20 +21,17 @@ export default function RegisterPage(props: RegisterPageProps) {
         return count;
     }
 
-
     const normalizeRequest = recherche.toLowerCase().trim();
     const listeFiltre: Proof[] = props.listeEpreuve.filter((epreuve) => {
-        // 1. Le titre contient-il le texte tapé ? (sans tenir compte des majuscules)
         const nomOk = epreuve.title.toLowerCase().includes(normalizeRequest);
-        // 2. Le statut correspond-il au menu ? ("all" laisse tout passer)
         const statutOk = filtreStatut === 'all' || epreuve.status === filtreStatut;
-        // L'épreuve reste affichée seulement si les deux critères sont vrais
         return nomOk && statutOk;
     })
 
     return (
         <>
             <h2>Registre des épreuves</h2>
+
             <p className="count">À relire : {countToReview()} / {props.listeEpreuve.length}</p>
             <div className="tools">
                 <label>
