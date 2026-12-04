@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", Avenir, Arial, sans-serif;
+  font-size: 16px;
+  color: #242820;
+  background: #f3f1e8;
+  --ink: #242820;
+  --olive: #47543c;
+  --paper: #fffcf4;
+  --line: #c9cabb;
+  --accent: #9c3720;
+  --display: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+a { color: #34442e; text-underline-offset: .22em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid #0064a5; outline-offset: 3px; }
+.shell { width: min(100% - 3rem, 67rem); margin: clamp(1rem, 3vw, 2.8rem) auto 3rem; }
+.masthead {
+  padding: clamp(1rem, 2.4vw, 1.65rem) 0;
+  border-block: 4px solid var(--ink);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+}
+.masthead h1 { margin: 0; font: 500 clamp(2.5rem, 5.2vw, 4.5rem)/.98 var(--display); letter-spacing: -.06em; }
+.masthead p { margin: .55rem 0 0; font-weight: 650; color: var(--olive); }
+.masthead::after {
+  content: ""; width: 4.7rem; height: .8rem; margin-bottom: .12rem;
+  background: linear-gradient(90deg, #337a81 0 25%, #a34a58 25% 50%, #d7ac43 50% 75%, var(--ink) 75%);
+}
+h2, h3 { font-family: var(--display); letter-spacing: -.025em; }
+h2 { font-size: clamp(1.65rem, 2.6vw, 2.25rem); margin: 1.2rem 0 .85rem; }
+h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); margin: 0; }
+p { line-height: 1.45; }
+.cards { display: grid; gap: .6rem; padding: 0; list-style: none; }
+.card {
+  display: grid; grid-template-columns: minmax(0,1.8fr) minmax(5rem,.7fr) minmax(4.5rem,.5fr) auto;
+  align-items: center; gap: .7rem 1rem; padding: .8rem 1rem; background: var(--paper);
+  border: 1px solid var(--line); border-inline-start: .25rem solid var(--olive); overflow-wrap: anywhere;
+}
+.card p { margin: .15rem 0; }
+.reference { font: 700 .75rem/1.3 ui-monospace, Menlo, monospace; letter-spacing: .05em; color: var(--olive); }
+.client, .copies, .count { color: #43503f; }
+.badge { justify-self: start; padding: .22rem .55rem; border-radius: .2rem; font-size: .85rem; font-weight: 750; }
+.review { color: #6a3b15; background: #f2dfbe; }
+.approved { color: #28472d; background: #dce8d3; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .8rem; }
+button, .actions a, .back { min-height: 2.6rem; padding: .5rem .75rem; }
+button { color: var(--ink); background: transparent; border: 1px solid #747d68; border-radius: .2rem; font-weight: 650; cursor: pointer; }
+button:hover { background: #e6e9dc; }
+button.primary { color: white; background: #364831; border-color: #364831; }
+button.primary:hover { background: #283824; }
+.actions a, .back { display: inline-flex; align-items: center; }
+label { display: grid; gap: .3rem; font-weight: 650; min-width: 0; }
+input:not([type="checkbox"]), select { width: 100%; min-width: 0; color: var(--ink); background: var(--paper); border: 1px solid #7d8275; padding: .55rem .65rem; border-radius: .2rem; }
+.tools, .entry { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem 1rem; }
+.tools { margin: .9rem 0; }
+.tools label, .entry label { flex: 1 1 11rem; }
+.tools .check { display: flex; align-items: center; align-self: center; flex: 0 1 auto; }
+.entry { padding: .8rem 1rem; background: #e8ebdf; border: 1px solid var(--line); }
+.empty, .error { padding: .7rem .85rem; background: var(--paper); border-inline-start: .23rem solid var(--olive); }
+.error { flex-basis: 100%; margin: 0; color: #852d1c; border-color: #9c3720; }
+.detail { margin: 1.2rem 0 0; background: var(--paper); padding: 1rem 1.3rem; border: 1px solid var(--line); }
+.detail h2 { margin-top: .35rem; }
+.detail dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .6rem 1.6rem; }
+.detail dt { color: var(--olive); }
+.detail dd { margin: 0; overflow-wrap: anywhere; font-weight: 650; }
+@media (max-width: 49rem) {
+  .card { grid-template-columns: minmax(0,1fr) auto; }
+  .card .actions { justify-self: start; }
+}
+@media (max-width: 32rem) {
+  .shell { width: calc(100% - 1.5rem); }
+  .card { grid-template-columns: minmax(0,1fr); }
+  .entry, .tools { align-items: stretch; }
+  .entry > *, .tools label { flex-basis: 100%; }
+  .detail dl { grid-template-columns: 1fr; gap: .15rem; }
+  .detail dd { margin-bottom: .55rem; }
+}
