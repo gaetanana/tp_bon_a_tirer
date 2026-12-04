@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon à tirer — sujet clair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : consignes nettes d'un tuteur, une action par ligne
+   IDEA   : une fiche de travail d'atelier d'imprimerie, avec sa barre de contrôle CMJN
+   PICTURE: l'arbre « qui garde quoi » (App → pages → composants) et la barre d'avancement E1-E4
+   COLOUR and TYPE: même nuit que le cours (#0a2540, ciel, rose) + la barre cyan/magenta/jaune ; Hanken Grotesk, JetBrains Mono
+   LAYOUT : bandeau + avancement collant, puis données, structure, une bande par étape */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0c2b4a;--code:#061a2f;--ink:#eaf3fb;--muted:#a6bed4;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7fe3b0;--line:rgba(143,211,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em;overflow-wrap:anywhere;background:rgba(143,211,255,.1);padding:1px 5px;border-radius:4px;color:#d6ecff}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.inner{max-width:980px;margin:0 auto}
+h2{font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 12px;color:#fff;text-wrap:balance}
+h3{font-size:19px;color:var(--sky);margin:28px 0 8px;font-weight:600}
+p{max-width:72ch}
+
+.hero h1{font-weight:300;font-size:clamp(36px,6vw,58px);line-height:1.05;margin:0 0 14px;color:#fff}
+.hero .lead{color:var(--muted);margin:0 0 22px;max-width:64ch}
+.cmjn{display:flex;height:10px;max-width:280px;margin:0 0 26px;border-radius:2px;overflow:hidden}
+.cmjn i{flex:1}.cmjn i:nth-child(1){background:#00a3e0}.cmjn i:nth-child(2){background:#e6007e}.cmjn i:nth-child(3){background:#ffe600}.cmjn i:nth-child(4){background:#eaf3fb}
+.ou{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--code)}
+.ou h2{font-size:20px;font-weight:600;color:var(--pink);margin:0 0 8px}
+.ou ul{margin:0;padding-left:20px}.ou li{margin:4px 0}
+.ou .fait{color:var(--ok);font-weight:700}
+
+.progres{z-index:5;background:rgba(7,28,50,.97);border-block:1px solid var(--line)}
+.progres .rang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.pas{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.pas b{font-size:17px;color:#fff}
+.pas small{color:var(--muted);font-size:13px;white-space:nowrap}
+.barre{height:8px;background:rgba(143,211,255,.15);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--sky);transition:width .3s}
+.pas.fini .barre i{background:var(--ok)}.pas.fini small{color:var(--ok)}
+@media (min-width:900px){.progres{position:sticky;top:0}}
+@media (max-width:600px){.progres .rang{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:15px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.petit td{font-size:14px}
+
+.arbre{margin:22px 0 12px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--code);text-align:center}
+.noeud{display:inline-block;padding:10px 16px;border:2px solid var(--sky);border-radius:10px;background:var(--bg);text-align:center}
+.noeud b{display:block;color:#fff;font-size:17px}
+.noeud small{display:block;color:var(--sky);font-size:13px;font-weight:600}
+.noeud em{display:block;color:var(--muted);font-size:13px;font-style:normal}
+.noeud.racine{border-color:var(--pink);background:rgba(255,92,138,.1)}.noeud.racine small{color:var(--pink)}
+.branches{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:4px}
+.branche{display:flex;flex-direction:column;align-items:center;gap:6px}
+.petits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.fl{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12px;padding:6px 0 2px}
+@media (max-width:760px){.branches,.petits{grid-template-columns:minmax(0,1fr)}}
+
+.etape{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
+.etape:nth-of-type(even){background:var(--bg2)}
+.num{display:inline-block;margin:0 0 6px;padding:2px 12px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:15px}
+.objectif{font-size:19px;color:#fff;margin:0 0 10px}
+.sous{margin-top:26px;padding-top:4px}
+.sous h3{margin-top:0}
+.faire{padding-left:24px;margin:10px 0}
+.faire li{margin:8px 0;padding-left:4px;max-width:72ch}
+.faire li::marker{color:var(--pink);font-weight:700}
+.classes,.cours,.note{font-size:15px;color:var(--muted)}
+.classes span,.cours span{color:var(--pink);font-weight:600;margin-right:8px}
+.cours{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.cours a{text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.note{border-left:0;padding:10px 14px;background:rgba(143,211,255,.07);border-radius:8px}
+figure.code{margin:16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--code)}
+figure.code figcaption{padding:7px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sky)}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+pre code{background:none;padding:0;font-size:inherit;color:#dbe8f5;overflow-wrap:normal}
+
+.verif{margin:18px 0 6px;padding:14px 18px;border:1px solid rgba(127,227,176,.35);border-radius:10px;background:rgba(127,227,176,.06)}
+.verif h4{margin:0 0 6px;color:var(--ok);font-size:16px}
+.verif ul{list-style:none;margin:0;padding:0}
+.verif label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer;min-height:44px}
+.verif input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--ok);cursor:pointer}
+.verif input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(127,227,176,.6)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  table{font-size:13px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barre i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+  <div class="inner">
+    <h1>Bon à tirer, le sujet en clair</h1>
+    <div class="cmjn" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="lead">Tu construis le registre d’une imprimerie : la liste des épreuves que les clients doivent relire avant impression. On peut les filtrer, les valider, en ajouter, les retrouver après F5, et ouvrir la fiche de chacune par son adresse. Même parcours que le sujet du prof, découpé en petites actions. Coche chaque vérification au fur et à mesure.</p>
+    <div class="ou">
+      <h2>Où tu en es</h2>
+      <ul>
+        <li><span class="fait">Fait</span> · Départ : CSS importé, <code>BrowserRouter</code> dans <code>main.tsx</code>.</li>
+        <li><span class="fait">Fait</span> · <code>ProofCard</code> affiche une épreuve complète, et <code>RegisterPage</code> fait le <code>map</code>.</li>
+        <li><b>À faire maintenant</b> · <code>App</code> n’affiche pas encore <code>RegisterPage</code>, et <code>changeStatus</code> est à reprendre : c’est <a href="#e2">E2.1 et E2.2</a>.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+<nav class="progres" aria-label="Avancement"><div class="rang"><a class="pas" href="#e1" data-pas="e1"><b>E1</b><span class="barre"><i></i></span><small>0 / 0</small></a><a class="pas" href="#e2" data-pas="e2"><b>E2</b><span class="barre"><i></i></span><small>0 / 0</small></a><a class="pas" href="#e3" data-pas="e3"><b>E3</b><span class="barre"><i></i></span><small>0 / 0</small></a><a class="pas" href="#e4" data-pas="e4"><b>E4</b><span class="barre"><i></i></span><small>0 / 0</small></a></div></nav>
+
+<section class="band" id="donnees"><div class="inner">
+<h2>Le jeu de données</h2>
+<p>Fichier fourni <code>src/data/epreuves.ts</code>, à ne pas modifier. Une <strong>épreuve</strong> (<code>Proof</code>) est un document que le client doit relire et approuver avant l’impression.</p>
+<table class="stack"><thead><tr><th>Champ</th><th>Type</th><th>Ce que c’est</th><th>Ce qu’on affiche</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>number</code></td><td>Numéro unique du dossier. Il ne change jamais.</td><td>« BAT 101 ». Sert aussi de <code>key</code> dans le <code>map</code> et de numéro dans l’adresse <code>/epreuves/101</code>.</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>Titre du document à imprimer.</td><td>« Atlas des marées »</td></tr><tr><td><code>client</code></td><td><code>string</code></td><td>Qui a commandé l’impression.</td><td>« Musée du large »</td></tr><tr><td><code>copies</code></td><td><code>number | null</code></td><td>Nombre d’exemplaires commandés. <code>null</code> = l’atelier ne le connaît pas encore.</td><td>« 400 ex. » ou « Tirage à confirmer »</td></tr><tr><td><code>status</code></td><td><code>'review' | 'approved'</code></td><td><code>review</code> : le client doit encore relire. <code>approved</code> : bon pour impression.</td><td>« À relire » ou « Validée »</td></tr></tbody></table>
+<h3>Les 4 dossiers de départ (`initialProofs`)</h3>
+<table class="stack petit"><thead><tr><th>id</th><th>title</th><th>client</th><th>copies</th><th>status</th></tr></thead><tbody><tr><td>101</td><td>Atlas des marées</td><td>Musée du large</td><td>400</td><td>review</td></tr><tr><td>102</td><td>Saison de chambre</td><td>Ensemble Orée</td><td>600</td><td>approved</td></tr><tr><td>103</td><td>Herbiers de nuit</td><td>Jardin des Serres</td><td>300</td><td>review</td></tr><tr><td>104</td><td>Lignes de fuite</td><td>Galerie du Passage</td><td>200</td><td>approved</td></tr></tbody></table>
+<h3>Les deux fonctions fournies (`src/data/storage.ts`)</h3>
+<table class="stack"><thead><tr><th>Fonction</th><th>Elle reçoit</th><th>Elle fait</th></tr></thead><tbody><tr><td><code>loadProofs()</code></td><td>rien</td><td>Renvoie le registre sauvegardé dans le navigateur. S’il n’y a rien (ou si c’est illisible), renvoie les 4 dossiers de départ.</td></tr><tr><td><code>saveProofs(proofs, setCanSave)</code></td><td>le registre complet + une fonction qui reçoit <code>true</code> ou <code>false</code></td><td>Écrit le registre dans le navigateur, puis appelle <code>setCanSave(true)</code> si ça a marché, <code>setCanSave(false)</code> si c’est refusé.</td></tr></tbody></table>
+</div></section>
+<section class="band alt" id="structure"><div class="inner">
+<h2>Qui garde quoi</h2>
+<p>C’est la clé du TP. La règle : une donnée <strong>modifiée</strong> (valider, ajouter) vit dans <code>App</code>, parce que plusieurs pages en ont besoin. Une donnée qui sert <strong>seulement à l’affichage</strong> d’une page (texte recherché, filtre) vit dans cette page.</p>
+<div class="arbre" role="img" aria-label="App garde le registre et le transmet aux pages, qui le transmettent aux composants">
+  <div class="noeud racine"><b>App</b><small>state : proofs, canSave</small><em>en-tête · message de sauvegarde · routes</em></div>
+  <div class="branches">
+    <div class="branche"><span class="fl">↓ listeEpreuve, onChangeStatus, onAdd</span>
+      <div class="noeud"><b>RegisterPage</b><small>state : recherche, filtreStatut</small><em>route /</em></div>
+      <div class="petits">
+        <div class="branche"><span class="fl">↓ onAdd</span><div class="noeud"><b>ProofForm</b><small>state : titre, client, erreur</small></div></div>
+        <div class="branche"><span class="fl">↓ epreuve, onChangeStatus</span><div class="noeud"><b>ProofCard</b><small>pas de state</small></div></div>
+      </div>
+    </div>
+    <div class="branche"><span class="fl">↓ listeEpreuve</span>
+      <div class="noeud"><b>ProofPage</b><small>lit :id avec useParams</small><em>route /epreuves/:id</em></div>
+    </div>
+    <div class="branche"><span class="fl">aucune prop</span>
+      <div class="noeud"><b>NotFoundPage</b><small>« Page introuvable »</small><em>route *</em></div>
+    </div>
+  </div>
+</div>
+<p class="note">Les noms de props <code>epreuve</code> et <code>listeEpreuve</code> sont les tiens. <code>onChangeStatus</code> et <code>onAdd</code> sont des propositions : garde les noms que tu veux, du moment qu’ils sont les mêmes des deux côtés.</p>
+</div></section>
+<section class="etape" id="e1"><div class="inner">
+  <p class="num">E1</p><h2>Afficher les épreuves</h2>
+  <p class="objectif">Voir les 4 dossiers sous forme de cartes.</p>
+  <ol class="faire"><li>Dans <code>ProofCard.tsx</code> : la carte reçoit <strong>une</strong> épreuve en prop (<code>epreuve: Proof</code>) et affiche la référence <code>BAT</code> + numéro, le titre, le client, le tirage et le statut.</li><li>Tirage : si <code>copies</code> vaut <code>null</code> → « Tirage à confirmer », sinon le nombre suivi de « ex. ».</li><li>Statut : <code>review</code> → « À relire », <code>approved</code> → « Validée ». Le badge prend aussi la classe du statut (<code>badge review</code> ou <code>badge approved</code>) : c’est ce qui le colore.</li><li>Dans le parent : un <code>map</code> sur le tableau, qui crée pour chaque épreuve un <code>&lt;li className="card"&gt;</code> avec la <code>key</code> = <code>id</code>, et une <code>ProofCard</code> dedans.</li></ol><p class="classes"><span>Classes CSS</span> <code>ul.cards</code> › <code>li.card</code> › un <code>div</code> (<code>p.reference</code>, <code>h3</code>, <code>p.client</code>) puis <code>p.copies</code> puis <code>span.badge</code> + statut.</p><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e1" id="v-e1-0"><span>4 cartes, dans l’ordre du fichier.</span></label></li><li><label><input type="checkbox" data-step="e1" id="v-e1-1"><span>Carte 1 : « BAT 101 », « Atlas des marées », « Musée du large », « 400 ex. », « À relire ».</span></label></li><li><label><input type="checkbox" data-step="e1" id="v-e1-2"><span>Carte 2 : badge « Validée » (vert).</span></label></li></ul></div><p class="cours"><span>Dans ton cours</span><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#props" target="_blank" rel="noopener">Props ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#listes" target="_blank" rel="noopener">Listes ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#conditions" target="_blank" rel="noopener">Affichage conditionnel ↗</a></p>
+</div></section>
+<section class="etape" id="e2"><div class="inner">
+  <p class="num">E2</p><h2>Retrouver un dossier et le valider</h2>
+  <p class="objectif">Valider / rouvrir une épreuve, et filtrer la liste par titre et par statut.</p>
+  <div class="sous"><h3>E2.1 · Le registre dans un state, la liste dans une page</h3><ol class="faire"><li>Dans <code>App</code> : un state <code>proofs</code> initialisé avec <code>initialProofs</code> (on le branchera sur la sauvegarde en E3).</li><li>Déplace le titre « Registre des épreuves » et la liste dans <code>RegisterPage</code>. Elle reçoit le registre en prop (<code>listeEpreuve</code>).</li><li><code>App</code> affiche l’en-tête « Bon à tirer » puis <code>&lt;RegisterPage … /&gt;</code> en lui passant <code>proofs</code>.</li></ol><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e21" id="v-e21-0"><span>L’écran est identique à celui d’E1.</span></label></li></ul></div></div><div class="sous"><h3>E2.2 · Valider / Rouvrir</h3><p>Valider <strong>modifie les données</strong> : la fonction vit donc dans <code>App</code>, et descend jusqu’à la carte par les props.</p><ol class="faire"><li>Dans <code>App</code>, une fonction <code>changeStatus(id: number)</code>, écrite directement dans le composant (pas à l’intérieur d’une autre fonction). Elle construit un <strong>nouveau</strong> tableau avec <code>map</code> : pour l’épreuve dont l’<code>id</code> correspond, une copie <code>{ ...proof, status: … }</code> avec le statut inversé ; les autres restent telles quelles. Puis <code>setProofs(nouveauTableau)</code>.</li><li>Inverser : si le statut est <code>'review'</code> le nouveau est <code>'approved'</code>, sinon <code>'review'</code> (un ternaire).</li><li><code>App</code> passe <code>changeStatus</code> à <code>RegisterPage</code> (prop <code>onChangeStatus</code>), qui la passe à chaque <code>ProofCard</code> (même nom).</li><li>Dans la carte, un bouton dans un <code>div.actions</code> : texte « Valider » si à relire, « Rouvrir » si validée. Au clic : <code>props.onChangeStatus(props.epreuve.id)</code>.</li></ol><figure class="code"><figcaption>Le type des props de ProofCard (RegisterPage reçoit la même fonction)</figcaption><pre><code>type ProofCardProps = {
+    epreuve: Proof
+    onChangeStatus: (id: number) =&gt; void   // reçoit le numéro, ne renvoie rien
+}</code></pre></figure><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e22" id="v-e22-0"><span>« Valider » sur Atlas → badge « Validée » et bouton « Rouvrir ».</span></label></li><li><label><input type="checkbox" data-step="e22" id="v-e22-1"><span>« Rouvrir » → retour à « À relire ». Les autres cartes ne bougent pas.</span></label></li></ul></div></div><div class="sous"><h3>E2.3 · Compteur, recherche et filtre</h3><p>Filtrer <strong>ne modifie pas les données</strong>, seulement ce qu’on voit : ces states vivent dans <code>RegisterPage</code>.</p><ol class="faire"><li>Deux states dans <code>RegisterPage</code> : <code>recherche</code> (texte, départ <code>''</code>) et <code>filtreStatut</code> (<code>'all' | 'review' | 'approved'</code>, départ <code>'all'</code>).</li><li>Compteur <code>p.count</code> : « À relire : X / Y ». X = nombre d’épreuves <code>review</code> dans la liste <strong>complète</strong>, Y = taille de la liste complète. Il ne dépend pas des filtres.</li><li>Dans un <code>div.tools</code> : un <code>label</code> « Rechercher un titre » avec un <code>input type="search"</code> contrôlé, et un <code>label</code> « Statut » avec un <code>select</code> contrôlé (options <code>all</code> « Toutes », <code>review</code> « À relire », <code>approved</code> « Validées »).</li><li>Liste visible = <code>filter</code> sur la liste complète : le titre en minuscules contient la recherche nettoyée (<code>trim()</code> + <code>toLowerCase()</code>) <strong>ET</strong> (filtre = <code>all</code> OU statut = filtre).</li><li>Si la liste visible est vide : <code>p.empty</code> « Aucune épreuve ne correspond. ». Sinon, la liste de cartes.</li></ol><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e23" id="v-e23-0"><span>« À relire » + <code>atlas</code> → une seule carte, compteur toujours « 2 / 4 ».</span></label></li><li><label><input type="checkbox" data-step="e23" id="v-e23-1"><span>Valider Atlas → la carte disparaît, compteur « 1 / 4 ».</span></label></li><li><label><input type="checkbox" data-step="e23" id="v-e23-2"><span>Revenir sur « Toutes », rouvrir Atlas, effacer la recherche → 4 cartes, « 2 / 4 ».</span></label></li><li><label><input type="checkbox" data-step="e23" id="v-e23-3"><span>Taper <code>zzz</code> → « Aucune épreuve ne correspond. ».</span></label></li></ul></div></div><p class="cours"><span>Dans ton cours</span><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#evenements" target="_blank" rel="noopener">Événements ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#immutabilite" target="_blank" rel="noopener">Modifier le state ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#remonter" target="_blank" rel="noopener">Remonter l’état ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#formulaires" target="_blank" rel="noopener">Formulaires ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#filtrer" target="_blank" rel="noopener">Filtrer / trier ↗</a></p>
+</div></section>
+<section class="etape" id="e3"><div class="inner">
+  <p class="num">E3</p><h2>Ajouter un dossier et le retrouver au rechargement</h2>
+  <p class="objectif">Un formulaire d’ajout, et un registre qui survit à F5.</p>
+  <div class="sous"><h3>E3.1 · Le formulaire `ProofForm`</h3><ol class="faire"><li>Nouveau fichier <code>src/components/ProofForm.tsx</code>. Trois states : <code>titre</code>, <code>client</code> (textes) et <code>erreur</code> (texte, vide au départ).</li><li>Une prop <code>onAdd: (title: string, client: string) =&gt; void</code>. Le formulaire <strong>ne crée pas</strong> l’épreuve : il donne juste les deux textes à <code>App</code>.</li><li><code>&lt;form className="entry" onSubmit={…}&gt;</code> avec : <code>label</code> « Titre » + <code>input</code> contrôlé, <code>label</code> « Client » + <code>input</code> contrôlé, <code>button.primary type="submit"</code> « Ajouter l’épreuve ».</li><li>À l’envoi : <code>preventDefault()</code>, puis <code>trim()</code> sur les deux textes. Si l’un est vide → <code>erreur</code> = « Renseignez le titre et le client. » et on s’arrête (<code>return</code>) sans vider les champs. Sinon → <code>props.onAdd(titre, client)</code>, puis on vide les deux champs et l’erreur.</li><li>Si <code>erreur</code> n’est pas vide : l’afficher dans un <code>p.error</code> à l’intérieur du formulaire.</li><li>Dans <code>RegisterPage</code> : le formulaire se place juste <strong>après</strong> le <code>h2</code> et <strong>avant</strong> le compteur. <code>RegisterPage</code> reçoit <code>onAdd</code> d’<code>App</code> et le transmet.</li></ol></div><div class="sous"><h3>E3.2 · Créer l’épreuve dans `App`</h3><ol class="faire"><li>Dans <code>App</code>, une fonction <code>addProof(title: string, client: string)</code> (passée en <code>onAdd</code>).</li><li>Nouveau numéro = le plus grand <code>id</code> existant + 1. Si le registre est vide → 101. <code>Math.max(...tableauDeNombres)</code> donne le plus grand, mais renvoie <code>-Infinity</code> sur un tableau vide : traite ce cas d’abord.</li><li>Nouvel objet : <code>{ id, title, client, copies: null, status: 'review' }</code>.</li><li>Ajout <strong>en tête</strong> : <code>setProofs([nouvelle, ...proofs])</code>.</li></ol><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e32" id="v-e32-0"><span>Envoyer avec un champ vide → « Renseignez le titre et le client. », la saisie reste.</span></label></li><li><label><input type="checkbox" data-step="e32" id="v-e32-1"><span>« Cahier des formes » / « Atelier Mica » → BAT 105 en tête, « Tirage à confirmer », « À relire ».</span></label></li><li><label><input type="checkbox" data-step="e32" id="v-e32-2"><span>Les deux champs sont vidés, le compteur passe à « 3 / 5 ».</span></label></li><li><label><input type="checkbox" data-step="e32" id="v-e32-3"><span>La touche Entrée ajoute aussi.</span></label></li></ul></div></div><div class="sous"><h3>E3.3 · La sauvegarde</h3><ol class="faire"><li>Dans <code>App</code>, remplace <code>useState(initialProofs)</code> par <code>useState(loadProofs)</code> — <strong>sans parenthèses</strong> : React appelle la fonction une seule fois, au premier affichage.</li><li>Un state <code>canSave</code> qui vaut <code>true</code> au départ.</li><li>Un <code>useEffect</code> qui appelle <code>saveProofs(proofs, setCanSave)</code>, avec <code>[proofs]</code> comme dépendance : à chaque changement du registre, il est sauvegardé.</li><li>Si <code>canSave</code> vaut <code>false</code> : afficher « Sauvegarde indisponible sur ce navigateur. » sous l’en-tête.</li></ol><p class="note">Pour repartir des 4 dossiers de départ : dans la console du navigateur (F12), tape <code>localStorage.removeItem('bat-registre-v1')</code> puis recharge.</p><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e33" id="v-e33-0"><span>Après l’ajout de Cahier des formes, F5 → elle est toujours en tête.</span></label></li><li><label><input type="checkbox" data-step="e33" id="v-e33-1"><span>La valider, F5 → toujours « Validée ».</span></label></li></ul></div></div><p class="cours"><span>Dans ton cours</span><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#formulaires" target="_blank" rel="noopener">Formulaires ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#immutabilite" target="_blank" rel="noopener">Modifier le state ↗</a><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#effet" target="_blank" rel="noopener">useEffect + localStorage ↗</a></p>
+</div></section>
+<section class="etape" id="e4"><div class="inner">
+  <p class="num">E4</p><h2>Ouvrir une fiche par son adresse</h2>
+  <p class="objectif">Chaque épreuve a sa page : <code>/epreuves/101</code>.</p>
+  <p class="note">Ton projet a installé React Router <strong>8</strong>. L’API est la même que dans Cinéclub, avec les mêmes imports depuis <code>react-router</code>. Le <code>BrowserRouter</code> est déjà en place dans ton <code>main.tsx</code>.</p><div class="sous"><h3>E4.1 · Les routes dans `App`</h3><ol class="faire"><li>L’en-tête et le message de sauvegarde restent <strong>hors</strong> de <code>&lt;Routes&gt;</code> : ils s’affichent sur toutes les pages.</li><li><code>/</code> → <code>RegisterPage</code> (avec toutes ses props). <code>/epreuves/:id</code> → <code>ProofPage</code> (avec <code>listeEpreuve={proofs}</code>). <code>*</code> → <code>NotFoundPage</code>.</li><li>Le registre reste dans <code>App</code> : quand tu passes d’une page à l’autre, rien n’est perdu.</li></ol></div><div class="sous"><h3>E4.2 · Le lien sur la carte</h3><ol class="faire"><li>Dans le <code>div.actions</code> de <code>ProofCard</code>, à côté du bouton : un <code>&lt;Link&gt;</code> « Voir la fiche » vers <code>/epreuves/</code> + le numéro (template string).</li></ol></div><div class="sous"><h3>E4.3 · La fiche `ProofPage`</h3><ol class="faire"><li>Nouveau fichier <code>src/pages/ProofPage.tsx</code>, prop <code>listeEpreuve: Proof[]</code>.</li><li><code>useParams()</code> donne le numéro <strong>en texte</strong> (<code>"101"</code>), alors que <code>id</code> est un <strong>nombre</strong> (<code>101</code>) : <code>"101" === 101</code> est faux. Convertis avant de comparer : <code>Number(id)</code>.</li><li><code>find</code> l’épreuve. Si <code>undefined</code> → une <code>section.detail</code> avec un <code>h2</code> « Épreuve introuvable » et un <code>Link</code> (classe <code>back</code>) « Retour au registre ».</li><li>Sinon → <code>section.detail</code> avec <code>p.reference</code> « BAT 101 », <code>h2</code> titre, puis une <code>dl</code> : <code>dt</code> Client / <code>dd</code> …, <code>dt</code> Tirage / <code>dd</code> …, <code>dt</code> Statut / <code>dd</code> …, et le <code>Link.back</code>.</li></ol></div><div class="sous"><h3>E4.4 · La page introuvable</h3><ol class="faire"><li>Nouveau fichier <code>src/pages/NotFoundPage.tsx</code> : un <code>h2</code> « Page introuvable » et un lien de retour au registre (même présentation que la fiche).</li></ol><div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="e4" id="v-e4-0"><span>« Voir la fiche » sur Atlas → Client Musée du large, Tirage 400 ex., Statut À relire.</span></label></li><li><label><input type="checkbox" data-step="e4" id="v-e4-1"><span>F5 directement sur <code>/epreuves/101</code> → la même fiche.</span></label></li><li><label><input type="checkbox" data-step="e4" id="v-e4-2"><span><code>/epreuves/999</code> → « Épreuve introuvable ».</span></label></li><li><label><input type="checkbox" data-step="e4" id="v-e4-3"><span><code>/archives</code> → « Page introuvable ».</span></label></li><li><label><input type="checkbox" data-step="e4" id="v-e4-4"><span>La fiche de BAT 105 a le même titre et le même statut que dans le registre.</span></label></li></ul></div></div><p class="cours"><span>Dans ton cours</span><a href="https://claude.ai/artifact/WFLx5ErpzSZfYS8v9zweZ5#router" target="_blank" rel="noopener">React Router ↗</a></p>
+</div></section>
+<section class="band alt" id="bonus"><div class="inner">
+<h2>Bonus (au choix)</h2>
+<table class="stack"><thead><tr><th>Bonus</th><th>Dès</th><th>Ce qu’on attend</th><th>Notion</th></tr></thead><tbody><tr><td>1 · Tirage confirmé</td><td>E1</td><td>Sous l’en-tête, le total des exemplaires connus : <strong>1 500</strong> au départ. <code>null</code> compte pour 0. Calculé dans <code>App</code> sur le registre complet, il ne bouge pas quand on filtre.</td><td>Une boucle <code>for…of</code> qui additionne</td></tr><tr><td>2 · Tri alphabétique</td><td>E2</td><td>Une case « Trier par titre ». Cochée : liste visible de A à Z (Atlas, Herbiers, Lignes, Saison). Décochée : ordre d’origine. Marche avec la recherche et le filtre.</td><td>Trier une <strong>copie</strong> : <code>[...visibles].sort(…)</code> + <code>localeCompare</code></td></tr><tr><td>3 · Doublon</td><td>E3</td><td>Refuser un titre + client déjà présents (sans tenir compte de la casse ni des espaces) : « Cette épreuve existe déjà pour ce client. ». Le formulaire reste rempli. Même titre pour un autre client : accepté.</td><td><code>find</code> sur les deux champs nettoyés</td></tr><tr><td>4 · File de relecture</td><td>E4</td><td>Un lien « File de relecture » vers <code>/a-relire</code> : seulement les dossiers à relire, chacun avec un lien vers sa fiche, un message si la file est vide, et un retour au registre.</td><td>Une route de plus + <code>filter</code></td></tr></tbody></table>
+</div></section>
+<section class="band" id="final"><div class="inner">
+<h2>Le dernier essai, sans aide</h2>
+<div class="verif"><h4>Vérifie à l’écran</h4><ul><li><label><input type="checkbox" data-step="fin" id="v-fin-0"><span>Ajouter « Nuancier d’hiver » pour « Atelier Lin ».</span></label></li><li><label><input type="checkbox" data-step="fin" id="v-fin-1"><span>Le retrouver en tapant <code>hiver</code>, puis le valider.</span></label></li><li><label><input type="checkbox" data-step="fin" id="v-fin-2"><span>Ouvrir sa fiche, F5, revenir au registre : dossier et statut conservés.</span></label></li></ul></div>
+<p class="note">Le prof demande de noter le premier geste pour lequel tu as eu besoin d’un exemple : c’est celui à revoir avant l’évaluation blanche.</p>
+</div></section>
+
+<script>
+{
+  const CLE = 'bat-sujet-verifs'
+  let etat = {}
+  try { etat = JSON.parse(localStorage.getItem(CLE) || '{}') || {} } catch (e) { etat = {} }
+  const cases = [...document.querySelectorAll('.verif input')]
+  function majProgres() {
+    for (const pas of document.querySelectorAll('.pas')) {
+      const id = pas.dataset.pas
+      const siennes = cases.filter(c => c.dataset.step.startsWith(id))
+      const faites = siennes.filter(c => c.checked).length
+      pas.querySelector('small').textContent = faites + ' / ' + siennes.length
+      pas.querySelector('.barre i').style.width = (siennes.length ? 100 * faites / siennes.length : 0) + '%'
+      pas.classList.toggle('fini', siennes.length > 0 && faites === siennes.length)
+    }
+  }
+  for (const c of cases) {
+    c.checked = etat[c.id] === true
+    c.addEventListener('change', () => {
+      etat[c.id] = c.checked
+      try { localStorage.setItem(CLE, JSON.stringify(etat)) } catch (e) {}
+      majProgres()
+    })
+  }
+  majProgres()
+}
+</script>
+</body>
+</html>

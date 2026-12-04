@@ -2,6 +2,7 @@ import {type Proof} from "./../data/epreuves.ts"
 
 type ProofCardProps = {
     epreuve: Proof
+    onChangeStatus: (id: number) => void
 }
 
 export default function ProofCard(props: ProofCardProps) {
@@ -18,5 +19,10 @@ export default function ProofCard(props: ProofCardProps) {
         <span className={`badge ${props.epreuve.status}`}>
             {props.epreuve.status === 'approved' ? 'Validée' : 'À relire'}
         </span>
+        <div className="actions">
+            <button onClick={()=>props.onChangeStatus(props.epreuve.id)}>
+                {props.epreuve.status === 'approved' ? 'Rouvrir' : 'Valider'}
+            </button>
+        </div>
     </>)
 }

@@ -1,7 +1,19 @@
+import {useState} from "react";
 import {initialProofs} from "./data/epreuves.ts";
-import ProofCard from "./components/ProofCard.tsx";
+import RegisterPage from "./pages/RegisterPage.tsx";
+
 
 export default function App() {
+    const [proofs, setProofs] = useState(initialProofs);
+
+    function changeStatus(id: number) {
+        setProofs(proofs.map((proof) =>
+            proof.id === id
+                ? {...proof, status: (proof.status === 'approved' ? 'review' : 'approved')}
+                : proof
+        ))
+    }
+
     return (
         <main className="shell">
             <header className="masthead">
@@ -10,14 +22,7 @@ export default function App() {
                     <p>Atelier prépresse</p>
                 </div>
             </header>
-            <h2>Registre des épreuves</h2>
-
-            <ul className="cards">
-                {initialProofs.map((proof) => (
-                    <li  key={proof.id} className="card"><ProofCard epreuve={proof}/></li>))}
-            </ul>
-
-
+            <RegisterPage listeEpreuve={proofs} onChangeStatus={changeStatus}/>
         </main>
     )
 }
