@@ -1,10 +1,12 @@
 import ProofCard from "../components/ProofCard.tsx";
 import type {FiltersStatusType, Proof} from "../data/epreuves.ts";
 import {useState} from "react";
+import ProofForm from "../components/ProofForm.tsx";
 
 type RegisterPageProps = {
     listeEpreuve: Proof[]
     onChangeStatus: (id: number) => void
+    onAdd : (titre:string,client:string) => void;
 }
 
 export default function RegisterPage(props: RegisterPageProps) {
@@ -28,10 +30,11 @@ export default function RegisterPage(props: RegisterPageProps) {
         return nomOk && statutOk;
     })
 
+
     return (
         <>
             <h2>Registre des épreuves</h2>
-
+            <ProofForm  onAdd={props.onAdd}/>
             <p className="count">À relire : {countToReview()} / {props.listeEpreuve.length}</p>
             <div className="tools">
                 <label>

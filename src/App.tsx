@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {initialProofs} from "./data/epreuves.ts";
+import {initialProofs, type Proof} from "./data/epreuves.ts";
 import RegisterPage from "./pages/RegisterPage.tsx";
 
 
@@ -14,6 +14,20 @@ export default function App() {
         ))
     }
 
+    function onAdd(titre: string, client: string) {
+        const nouvelId = proofs.length > 0
+            ? Math.max(...proofs.map(item => item.id)) + 1
+            : 1;
+        const newProof: Proof = {
+            id: nouvelId,
+            title: titre
+            , client: client
+            , copies: 0
+            , status: "review"
+        }
+        setProofs((prevProofs) => [...prevProofs, newProof]);
+    }
+
     return (
         <main className="shell">
             <header className="masthead">
@@ -22,7 +36,8 @@ export default function App() {
                     <p>Atelier prépresse</p>
                 </div>
             </header>
-            <RegisterPage listeEpreuve={proofs} onChangeStatus={changeStatus}/>
+            <RegisterPage listeEpreuve={proofs} onChangeStatus={changeStatus}
+                          onAdd={onAdd}/>
         </main>
     )
 }
