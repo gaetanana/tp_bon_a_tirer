@@ -1,3 +1,4 @@
+import {Link} from "react-router";
 import {type Proof} from "./../data/epreuves.ts"
 
 type ProofCardProps = {
@@ -23,6 +24,7 @@ export default function ProofCard(props: ProofCardProps) {
             <button onClick={()=>props.onChangeStatus(props.epreuve.id)}>
                 {props.epreuve.status === 'approved' ? 'Rouvrir' : 'Valider'}
             </button>
+            <Link to={`/epreuves/${props.epreuve.id}`}>Voir la fiche</Link>
         </div>
     </>)
 }
